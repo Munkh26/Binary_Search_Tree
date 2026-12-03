@@ -65,33 +65,61 @@ class BST {
         removeHelper(key, root, root);
     }
 
-    private void removeHelper(int key, Node root, Node prev) {
+    private void removeHelper(int key, Node curr, Node prev) {
         if (search(key) == true) {
-            if (prev.key == key && prev.left != null && prev.right != null) {
-                if (root)
-                removeHelper(key, root.left, prev);
-            }
+            //if (curr.key == key && curr.left != null && curr.right != null) {
+
+            //}
 
 
-            if (root.left != null && key < root.key) {
-                removeHelper(key, root.left, root);
+            if (curr.left != null && key < curr.key && prev.key != key) {
+                removeHelper(key, curr.left, curr);
             }
-            if (root.right != null && key > root.key) {
-                removeHelper(key, root.right, root);
+            if (curr.left != null && prev.key == key) {
+                removeHelper(key, curr.left, prev);
+            }
+            if (curr.left == null && prev.key == key) {
+                curr.left = prev.left;
+                prev.left = null;
             }
 
-            if (root.key == key && root.left != null && root.right != null) {
-                root.right.left = root.left;
-                root.left = null;
+            if (curr.right != null && key > curr.key && prev.key != key) {
+                removeHelper(key, curr.right, curr);
+            }
+
+            if (curr.key == key && curr.left != null && curr.right != null) {
+                if (key != prev.key) {
+                    removeHelper(key, curr.right, curr);
+                }
+            }
+
+            if (curr.left == null && curr.right != null && prev.key != key) {
                 if (key < prev.key) {
-                    prev.left = root.right;
+                    prev.left = curr.right;
+            }
+                if (key > prev.key) {
+                    prev.right = curr.right;
+                }
+            }
+
+            if (curr.left != null && curr.right == null && prev.key != key) {
+                if (key < prev.key) {
+                    prev.left = curr.left;
+            }
+                if (key > prev.key) {
+                    prev.right = curr.left;
+                }
+            }
+
+            if (curr.key == key && curr.left == null && curr.right == null && prev.key != key) {
+                if (key < prev.key) {
+                    prev.left = null;
                 }
                 if (key > prev.key) {
-                    prev.right = root.right;
+                    prev.right = null;
                 }
             }
         }
-
     }
 
     //public String toString(){
@@ -106,7 +134,7 @@ class BST {
         test.insert(13);
         test.insert(12);
         test.insert(5);
-        test.remove(10);
+        test.remove(13);
         test.printTree();
 
 
