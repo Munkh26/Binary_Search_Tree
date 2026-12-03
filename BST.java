@@ -19,18 +19,23 @@ class BST {
         if (key == root.key) {
 
         } 
-        else if (key < root.key && root.left != null) {
-            insertRecur(key, root.left);
-        } 
         else if (key < root.key) {
-            root.left = new Node(key);
-        } 
-        else if (key > root.key && root.right != null) {
-            insertRecur(key, root.right);
-        } 
-        else if (key > root.key) {
-            root.right = new Node(key);
+            if (root.left == null) {
+                root.left = new Node(key);
+            }
+            else {
+                insertRecur(key, root.left);
+            }
         }
+
+        else if (key > root.key) {
+            if (root.right == null) {
+                root.right = new Node(key);
+            }
+            else {
+                insertRecur(key, root.right);
+            }  
+        } 
 
     }
 
@@ -97,8 +102,13 @@ class BST {
     public static void main(String[] args) {
         BST test = new BST(10);
         test.insert(3);
+        test.insert(12);
+        test.insert(13);
+        test.insert(2);
+        test.insert(4);
         test.insert(11);
         System.out.println(test.search(11));
+        test.printTree();
 
 
     }
