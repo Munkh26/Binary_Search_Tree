@@ -54,7 +54,8 @@ class BST {
         }
         if (key == root.key) {
            return true;
-        } else {
+        } 
+        else {
           return left || right;
         }
 
@@ -64,36 +65,32 @@ class BST {
         removeHelper(key, root, root);
     }
 
-    private void removeHelper(int key, Node root, Node prevRoot) {
-        if (root == null) {
-
-        }
-
-        if (key == root.key) {
-            if (root.left == null && root.right == null) {
-                root = null;
+    private void removeHelper(int key, Node root, Node prev) {
+        if (search(key) == true) {
+            if (prev.key == key && prev.left != null && prev.right != null) {
+                if (root)
+                removeHelper(key, root.left, prev);
             }
-            if (root.left == null && root.right != null) {
-                if (prevRoot.key > key) {
-                    prevRoot.left = root.right;
-                    root.right = null;
+
+
+            if (root.left != null && key < root.key) {
+                removeHelper(key, root.left, root);
+            }
+            if (root.right != null && key > root.key) {
+                removeHelper(key, root.right, root);
+            }
+
+            if (root.key == key && root.left != null && root.right != null) {
+                root.right.left = root.left;
+                root.left = null;
+                if (key < prev.key) {
+                    prev.left = root.right;
                 }
-                
+                if (key > prev.key) {
+                    prev.right = root.right;
+                }
             }
-
         }
-
-
-        if (key < root.key && root.left != null) {
-            removeHelper(key, root.left, root);
-        }
-        
-        if (key > root.key && root.right != null) {
-            removeHelper(key, root.right, root);
-        }
-
-
-
 
     }
 
@@ -102,12 +99,14 @@ class BST {
     public static void main(String[] args) {
         BST test = new BST(10);
         test.insert(3);
-        test.insert(12);
-        test.insert(13);
+        test.insert(15);
+        test.insert(18);
         test.insert(2);
-        test.insert(4);
-        test.insert(11);
-        System.out.println(test.search(11));
+        test.insert(7);
+        test.insert(13);
+        test.insert(12);
+        test.insert(5);
+        test.remove(10);
         test.printTree();
 
 
