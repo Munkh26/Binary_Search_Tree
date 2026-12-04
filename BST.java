@@ -1,7 +1,9 @@
+import java.util.ArrayList;
 
 class BST {
 
     private Node root;
+    private ArrayList<ArrayList> outcome;
 
     public BST() {
         root = null;
@@ -62,47 +64,80 @@ class BST {
     }
 
     public void remove(int key) {
-        root = removeHelper(key, root);
+        removeHelper(key, root, root);
     }
 
-    private Node removeHelper(int key, Node curr) {
-        if (curr == null) {
-            return null;
+    private void removeHelper(int key, Node curr, Node prev) {
+
+        if (curr.left != null && key < curr.key) {
+            removeHelper(key, curr.left, curr);
+        }
+        if (curr.right != null && key > curr.key) {
+            removeHelper(key, curr.right, curr);
         }
 
-        if (key < curr.key) {
-            curr.left = removeHelper(key, curr.left);
-        }
-        else if (key > curr.key) {
-            curr.right = removeHelper(key, curr.right);
-        }
 
-        else {
-            if (curr.left == null) {
-                return curr.right;
+        if (curr.key == key) {
+            if (curr.left == null && curr.right == null) {
+                if (key < prev.key) {
+                    prev.left = null; 
+                }
+                if (key > prev.key) {
+                    prev.right = null;
+                }
             }
-            if (curr.right == null) {
-                return curr.left;
+            else if (curr.left != null && curr.right == null) {
+                if (key < prev.key) {
+                    prev.left.key = curr.left.key;
+                    curr.left = null;
+                }
+                if (key > prev.key) {
+                    prev.right.key = curr.left.key;
+                    curr.left = null;
+                }
+               
+            }
+            else if (curr.left == null && curr.right != null) {
+                if (key < prev.key) {
+                    prev.left.key = curr.right.key;
+                    curr.right = null;
+                }
+                
             }
         }
 
-        return curr;
+
     }
+
+
 
     //public String toString(){
-    //}
+       // toStringHelper(root, 0, outcome);
+        //return null;
+
+   // }
+
+    //private void toStringHelper(Node n, int depth, ArrayList<ArrayList> out) {
+     //   if (n == root) {
+//
+     //   }
+//
+   // }
+
+
     public static void main(String[] args) {
         BST test = new BST(10);
-        test.insert(3);
+        test.insert(4);
         test.insert(15);
         test.insert(18);
         test.insert(2);
+        test.insert(3);
         test.insert(7);
         test.insert(14);
         test.insert(12);
         test.insert(12);
         test.insert(5);
-        test.remove(12);
+        test.remove(10);
         test.printTree();
 
 
