@@ -13,31 +13,24 @@ class BST {
         root = new Node(value);
     }
 
-    void insert(int key) {
-        insertRecur(key, root);
+    public void insert(int key) {
+        root = insertRecur(key, root);
     }
 
-    private void insertRecur(int key, Node root) {
-        if (key == root.key) {
-
-        } 
-        else if (key < root.key) {
-            if (root.left == null) {
-                root.left = new Node(key);
-            }
-            else {
-                insertRecur(key, root.left);
-            }
+    private Node insertRecur(int key, Node node) {
+        if (node == null) {
+            return new Node(key);
         }
 
-        else if (key > root.key) {
-            if (root.right == null) {
-                root.right = new Node(key);
-            }
-            else {
-                insertRecur(key, root.right);
-            }  
+        if (key < node.key) {
+            node.left = insertRecur(key, node.left);
+        }
+
+        if (key > node.key) {
+            node.right = insertRecur(key, node.right);  
         } 
+
+        return node;
 
     }
 
@@ -45,16 +38,19 @@ class BST {
         return searchHelper(key, root);
     }
 
-    private boolean searchHelper(int key, Node root) {
+    private boolean searchHelper(int key, Node node) {
+        if (node == null) {
+            return false;
+        }
         boolean left = false;
         boolean right = false;
-        if (root.left != null && key < root.key) {
-            left = searchHelper(key, root.left);
+        if (node.left != null && key < node.key) {
+            left = searchHelper(key, node.left);
         }
-        if (root.right != null && key > root.key) {
-            right = searchHelper(key, root.right);
+        if (node.right != null && key > node.key) {
+            right = searchHelper(key, node.right);
         }
-        if (key == root.key) {
+        if (key == node.key) {
            return true;
         } 
         else {
@@ -64,50 +60,51 @@ class BST {
     }
 
     public void remove(int key) {
-        removeHelper(key, root, root);
+        root = removeHelper(key, root);
     }
 
-    private void removeHelper(int key, Node curr, Node prev) {
-
-        if (curr.left != null && key < curr.key) {
-            removeHelper(key, curr.left, curr);
+    private Node removeHelper(int key, Node node) {
+        if (node == null) {
+            return null;
         }
-        if (curr.right != null && key > curr.key) {
-            removeHelper(key, curr.right, curr);
+        if (key < node.key && node.left != null) {
+            node.left = removeHelper(key, node.left);
         }
-
-
-        if (curr.key == key) {
-            if (curr.left == null && curr.right == null) {
-                if (key < prev.key) {
-                    prev.left = null; 
-                }
-                if (key > prev.key) {
-                    prev.right = null;
-                }
+        else if (key > node.key && node.right != null) {
+            node.right = removeHelper(key, node.right);
+        }
+        else if (key == node.key){
+            if (node.left == null && node.right == null) {
+                return null;
             }
-            else if (curr.left != null && curr.right == null) {
-                if (key < prev.key) {
-                    prev.left.key = curr.left.key;
-                    curr.left = null;
-                }
-                if (key > prev.key) {
-                    prev.right.key = curr.left.key;
-                    curr.left = null;
-                }
-               
+            else if (node.right == null) {
+                return node.left;
             }
-            else if (curr.left == null && curr.right != null) {
-                if (key < prev.key) {
-                    prev.left.key = curr.right.key;
-                    curr.right = null;
-                }
-                
+            else if (node.left == null) {
+                return node.right;
+            }
+            else {
+                Node successor = rightSmallest(node.right);
+                node.key = successor.key;
+                node.right = removeHelper(successor.key, node.right);
             }
         }
 
+        return node;
 
     }
+
+    private Node rightSmallest(Node node) {
+        Node smallest;
+        if (node.left != null) {
+            smallest = rightSmallest(node.left);
+        }
+        else {
+            return node;
+        }
+        return smallest;
+
+    } 
 
 
 
@@ -137,7 +134,7 @@ class BST {
         test.insert(12);
         test.insert(12);
         test.insert(5);
-        test.remove(10);
+        test.remove(4);
         test.printTree();
 
 
