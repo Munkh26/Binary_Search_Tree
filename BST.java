@@ -3,7 +3,7 @@ import java.util.ArrayList;
 class BST {
 
     private Node root;
-    private ArrayList<ArrayList> outcome;
+    private ArrayList<ArrayList<Integer>> outcome = new ArrayList<ArrayList<Integer>>();;
 
     public BST() {
         root = null;
@@ -108,18 +108,34 @@ class BST {
 
 
 
-    //public String toString(){
-       // toStringHelper(root, 0, outcome);
-        //return null;
+    public String toString(){
+        toStringHelper(root,0, outcome);
+        for (int i = 0; i < outcome.size() - 1; i ++) {
+            System.out.println(outcome.get(i));
+        }
+        return null;
+    }
 
-   // }
+    private void toStringHelper(Node n, int depth, ArrayList<ArrayList<Integer>> out) {
+        out.add(new ArrayList<Integer>());
 
-    //private void toStringHelper(Node n, int depth, ArrayList<ArrayList> out) {
-     //   if (n == root) {
-//
-     //   }
-//
-   // }
+
+        if (n == root) {
+            out.get(depth).add(n.key);
+            toStringHelper(n, depth+1, out);
+        }
+
+        if (n.left != null && n != root) {
+            out.get(depth+1).add(n.left.key);
+            toStringHelper(n.left, depth+1, out);
+        }
+
+        if (n.right != null && n != root) {
+            out.get(depth+1).add(n.right.key);
+            toStringHelper(n.right, depth+1, out);
+        }
+
+    }
 
 
     public static void main(String[] args) {
@@ -135,6 +151,7 @@ class BST {
         test.insert(12);
         test.insert(5);
         test.remove(4);
+        test.toString();
         test.printTree();
 
 
