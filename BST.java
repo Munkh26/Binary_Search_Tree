@@ -110,31 +110,23 @@ class BST {
 
     public String toString(){
         toStringHelper(root,0, outcome);
-        for (int i = 0; i < outcome.size() - 1; i ++) {
-            System.out.println(outcome.get(i));
+        for (int i = 0; i < outcome.size(); i ++) {
+            System.out.println(outcome.get(i).get(0));
         }
         return null;
     }
 
     private void toStringHelper(Node n, int depth, ArrayList<ArrayList<Integer>> out) {
-        out.add(new ArrayList<Integer>());
-
-
-        if (n == root) {
-            out.get(depth).add(n.key);
-            toStringHelper(n, depth+1, out);
+        if (n == null) {
+            return;
+        }
+        if (depth == out.size()) {
+            out.add(new ArrayList<Integer>());
         }
 
-        if (n.left != null && n != root) {
-            out.get(depth+1).add(n.left.key);
-            toStringHelper(n.left, depth+1, out);
-        }
-
-        if (n.right != null && n != root) {
-            out.get(depth+1).add(n.right.key);
-            toStringHelper(n.right, depth+1, out);
-        }
-
+        out.get(depth).add(n.key);
+        toStringHelper(n.left, depth+1, out);
+        toStringHelper(n.right, depth+1, out);
     }
 
 
