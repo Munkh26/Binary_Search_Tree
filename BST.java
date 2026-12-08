@@ -1,3 +1,7 @@
+//Name: Munkhsoyombo Munkhbat
+//Date: 12/08/2026
+//Descrpition: Binary Search Tree with methods that insert, remove, and search nodes. Also has toString.
+
 import java.util.ArrayList;
 
 class BST {
@@ -12,10 +16,14 @@ class BST {
         root = new Node(value);
     }
 
+    //Pre-condition: BST is intialzied
+    //Post-condition: It adds a integer into the binary tree in order 
     public void insert(int key) {
         root = insertRecur(key, root);
     }
 
+    //Pre-condition: BST is intialzied
+    //Post-condition: It adds a integer into the binary tree in order 
     private Node insertRecur(int key, Node node) {
         if (node == null) {
             return new Node(key);
@@ -33,10 +41,14 @@ class BST {
 
     }
 
+    //Pre-condition: BST is intialized
+    //Post-condition: returns a boolean. True if the key is found in the tree, false otherwise.
     boolean search(int key) {
         return searchHelper(key, root);
     }
 
+    //Pre-condition: BST is intialized
+    //Post-condition: returns a boolean. True if the key is found in the tree, false otherwise.
     private boolean searchHelper(int key, Node node) {
         if (node == null) {
             return false;
@@ -58,10 +70,14 @@ class BST {
 
     }
 
+    //Pre-condition: BST is intialzied
+    //Post-condition: It removes the key value from the tree. The tree is still kept in order
     public void remove(int key) {
         root = removeHelper(key, root);
     }
 
+    //Pre-condition: BST is intialzied
+    //Post-condition: It removes the key value from the tree. The tree is still kept in order
     private Node removeHelper(int key, Node node) {
         if (node == null) {
             return null;
@@ -88,11 +104,11 @@ class BST {
                 node.right = removeHelper(successor.key, node.right);
             }
         }
-
         return node;
-
     }
 
+    //Pre-condition: The node in the parameter needs to be the valid.
+    //Post-condition: Finds and returns the smallest node to the left of the given node
     private Node rightSmallest(Node node) {
         Node smallest;
         if (node.left != null) {
@@ -105,20 +121,25 @@ class BST {
 
     } 
 
-
-
+    //Pre-condition: BST is intialized
+    //Post-condition: Returns a string that prints the tree values from left to right of the same depth. Once all the values in the same depth is done, it moves down a depth and repeats until it reaches the root. 
     public String toString(){
         ArrayList<ArrayList<Integer>> outcome = new ArrayList<>();
         toStringHelper(root,0, outcome);
         String output = "";
+
         for (int i = 0; i < outcome.size(); i ++) {
+            output = "";
             for(int j = 0; j < outcome.get(i).size(); j ++) {
                 output += "[" + outcome.get(i).get(j) + "] ";
             }
+            System.out.println(output);
         }
-        return output;
+        return null;
     }
 
+    //Pre-condition: BST is intialized
+    //Post-condition: Returns a string that prints the tree values from left to right of the same depth. Once all the values in the same depth is done, it moves down a depth and repeats until it reaches the root.
     private void toStringHelper(Node n, int depth, ArrayList<ArrayList<Integer>> out) {
         if (n != null) {
             if (depth == out.size()) {
@@ -129,11 +150,9 @@ class BST {
             toStringHelper(n.right, depth+1, out);
         }
 
-
-        
     }
 
-
+    //Testing the methods
     public static void main(String[] args) {
         BST test = new BST(10);
         test.insert(4);
@@ -147,7 +166,13 @@ class BST {
         test.insert(12);
         test.insert(5);
         test.remove(4);
-        System.out.println(test.toString());
+        test.remove(14);
+        test.insert(14);
+        test.insert(8);
+        test.remove(3);
+        System.out.println(test.search(8));
+        System.out.println(test.search(1));
+        test.toString();
         test.printTree();
 
 
