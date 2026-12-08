@@ -16,13 +16,13 @@ class BST {
         root = new Node(value);
     }
 
-    //Pre-condition: BST is intialzied
+    //Pre-condition: BST is initialized
     //Post-condition: It adds a integer into the binary tree in order 
     public void insert(int key) {
         root = insertRecur(key, root);
     }
 
-    //Pre-condition: BST is intialzied
+    //Pre-condition: BST is initialized
     //Post-condition: It adds a integer into the binary tree in order 
     private Node insertRecur(int key, Node node) {
         if (node == null) {
@@ -41,13 +41,13 @@ class BST {
 
     }
 
-    //Pre-condition: BST is intialized
+    //Pre-condition: BST is initialized
     //Post-condition: returns a boolean. True if the key is found in the tree, false otherwise.
     boolean search(int key) {
         return searchHelper(key, root);
     }
 
-    //Pre-condition: BST is intialized
+    //Pre-condition: BST is initialized
     //Post-condition: returns a boolean. True if the key is found in the tree, false otherwise.
     private boolean searchHelper(int key, Node node) {
         if (node == null) {
@@ -70,13 +70,13 @@ class BST {
 
     }
 
-    //Pre-condition: BST is intialzied
+    //Pre-condition: BST is initialized
     //Post-condition: It removes the key value from the tree. The tree is still kept in order
     public void remove(int key) {
         root = removeHelper(key, root);
     }
 
-    //Pre-condition: BST is intialzied
+    //Pre-condition: BST is initialized
     //Post-condition: It removes the key value from the tree. The tree is still kept in order
     private Node removeHelper(int key, Node node) {
         if (node == null) {
@@ -121,25 +121,32 @@ class BST {
 
     } 
 
-    //Pre-condition: BST is intialized
-    //Post-condition: Returns a string that prints the tree values from left to right of the same depth. Once all the values in the same depth is done, it moves down a depth and repeats until it reaches the root. 
+    // Pre-condition: BST is initialized
+    // Post-condition: Returns a String with each depth level on its own line, values separated by ", ".
     public String toString(){
         ArrayList<ArrayList<Integer>> outcome = new ArrayList<>();
         toStringHelper(root,0, outcome);
-        String output = "";
-
-        for (int i = 0; i < outcome.size(); i ++) {
-            output = "";
-            for(int j = 0; j < outcome.get(i).size(); j ++) {
-                output += "[" + outcome.get(i).get(j) + "] ";
+        String result = "";
+        // To build the string together
+        for (int i = 0; i < outcome.size(); i++) {
+            String levelLine = "";
+            for (int j = 0; j < outcome.get(i).size(); j++) {
+                levelLine += outcome.get(i).get(j);
+                if (j < outcome.get(i).size() - 1) {
+                    levelLine += ", ";
+                }
             }
-            System.out.println(output);
+            result += levelLine;
+            if (i < outcome.size() - 1) {
+                result += "\n";
+            }
         }
-        return null;
+        return result;
+
     }
 
-    //Pre-condition: BST is intialized
-    //Post-condition: Returns a string that prints the tree values from left to right of the same depth. Once all the values in the same depth is done, it moves down a depth and repeats until it reaches the root.
+    // Pre-condition: BST is initialized; depth >= 0; out is non-null.
+    // Post-condition: Populates out so each depth level holds its node keys from left to right.
     private void toStringHelper(Node n, int depth, ArrayList<ArrayList<Integer>> out) {
         if (n != null) {
             if (depth == out.size()) {
@@ -172,7 +179,7 @@ class BST {
         test.remove(3);
         System.out.println(test.search(8));
         System.out.println(test.search(1));
-        test.toString();
+        System.out.println(test.toString());
         test.printTree();
 
 
