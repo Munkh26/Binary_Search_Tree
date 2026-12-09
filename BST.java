@@ -159,6 +159,28 @@ class BST {
 
     }
 
+
+    // rotates the tree such that the subRoot is replaced with it's right child with subRoot becoming the left child of the new subRoot. prev now points to the new subRoot.
+    private void rotateLeft(Node subRoot, Node prev) {
+        if (prev.right == subRoot) {
+            subRoot.right.left = subRoot;
+            subRoot.right = null;
+            prev.right = subRoot;
+        }
+
+    }
+
+    
+
+    // rotates the tree such that the subRoot is replaced with it's left child with subRoot becoming the right child of the new subRoot. prev now points to the new subRoot.
+    private void rotateRight(Node subRoot, Node prev) {
+
+    }
+
+
+
+
+
     //Testing the methods
     public static void main(String[] args) {
         BST test = new BST(10);
@@ -180,6 +202,7 @@ class BST {
         System.out.println(test.search(8));
         System.out.println(test.search(1));
         System.out.println(test.toString());
+        test.rotateLet(15, 10);
         test.printTree();
 
 
