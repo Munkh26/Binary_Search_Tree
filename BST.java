@@ -184,8 +184,8 @@ class BST {
     // rotates the tree such that the subRoot is replaced with it's left child with subRoot becoming the right child of the new subRoot. prev now points to the new subRoot.
     private void rotateRight(Node subRoot, Node prev) {
         Node temp = null;
-        if (subRoot.right.left != null) {
-            temp = subRoot.right.left;
+        if (subRoot.left.right != null) {
+            temp = subRoot.left.right;
         }
         Node temp2 = new Node(subRoot.key);
         temp2.left = subRoot.left;
