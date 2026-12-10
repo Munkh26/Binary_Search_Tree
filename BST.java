@@ -162,21 +162,49 @@ class BST {
 
     // rotates the tree such that the subRoot is replaced with it's right child with subRoot becoming the left child of the new subRoot. prev now points to the new subRoot.
     private void rotateLeft(Node subRoot, Node prev) {
-        if (prev.right == subRoot) {
-            subRoot.right.left = subRoot;
-            subRoot.right = null;
-            prev.right = subRoot;
+        Node temp = null;
+        if (subRoot.right.left != null) {
+            temp = subRoot.right.left;
         }
-
+        Node temp2 = new Node(subRoot.key);
+        temp2.left = subRoot.left;
+        temp2.right = temp;
+        if (prev.right == subRoot) {
+            subRoot.right.left = temp2;
+            prev.right = subRoot.right;
+        }
+        if (prev.left == subRoot) {
+            subRoot.right.left = temp2;
+            prev.left = subRoot.right;
+        }
     }
 
     
 
     // rotates the tree such that the subRoot is replaced with it's left child with subRoot becoming the right child of the new subRoot. prev now points to the new subRoot.
     private void rotateRight(Node subRoot, Node prev) {
+        Node temp = null;
+        if (subRoot.right.left != null) {
+            temp = subRoot.right.left;
+        }
+        Node temp2 = new Node(subRoot.key);
+        temp2.left = subRoot.left;
+        temp2.right = temp;
+        if (prev.right == subRoot) {
+            subRoot.right.left = temp2;
+            prev.right = subRoot.right;
+        }
+        if (prev.left == subRoot) {
+            subRoot.right.left = temp2;
+            prev.left = subRoot.right;
+        }
 
     }
 
+
+    public Node getRoot() {
+        return root;
+    }
 
 
 
@@ -198,11 +226,13 @@ class BST {
         test.remove(14);
         test.insert(14);
         test.insert(8);
+        test.insert(17);
+        test.insert(19);
         test.remove(3);
         System.out.println(test.search(8));
         System.out.println(test.search(1));
         System.out.println(test.toString());
-        test.rotateLet(15, 10);
+        test.rotateLeft(test.getRoot().left, test.getRoot());
         test.printTree();
 
 
