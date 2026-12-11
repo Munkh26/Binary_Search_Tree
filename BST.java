@@ -231,10 +231,10 @@ class BST {
     }
 
     //returns the balance at the specified node
-    private int balance(Node node){
+    //private int balance(Node node){
 
 
-    }
+    //}
 
 
 
@@ -262,14 +262,15 @@ class BST {
         //test.insert(20);
         //test.insert(21);
         test.insert(1);
-        System.out.println(test.search(8));
-        System.out.println(test.search(1));
-        System.out.println(test.toString());
-
-        System.out.println("Height of the tree: " + test.height(test.getRoot()));
+        
         ///test.rotateRight(test.getRoot(), test.getRoot());
         //test.rotateRight(test.getRoot().left, test.getRoot());
         //test.rotateLeft(test.getRoot().right.right, test.getRoot().right);
+        System.out.println(test.toString());
+        System.out.println("8 is found in the tree? " + test.search(8));
+        System.out.println("1 is found in the tree? " + test.search(1));
+        System.out.println("0 is found in the tree? " + test.search(0));
+        System.out.println("Height of the tree: " + test.height(test.getRoot()));
         test.printTree();
 
 
