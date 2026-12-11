@@ -162,21 +162,20 @@ class BST {
 
     // rotates the tree such that the subRoot is replaced with it's right child with subRoot becoming the left child of the new subRoot. prev now points to the new subRoot.
     private void rotateLeft(Node subRoot, Node prev) {
-        if (subRoot != prev && subRoot != null && prev != null && subRoot.right != null) {
-            Node temp = null;
-            if (subRoot.right.left != null) {
-                temp = subRoot.right.left;
-            }
-            Node temp2 = new Node(subRoot.key);
-            temp2.left = subRoot.left;
-            temp2.right = temp;
+        if (subRoot != null && prev != null && subRoot.right != null && (subRoot == prev || prev.left == subRoot || prev.right == subRoot)) {
+            Node branch = subRoot.right;
+            Node replaceNode = branch.left;
+            subRoot.right = replaceNode;
+            branch.left = subRoot;
+
             if (prev.right == subRoot) {
-                subRoot.right.left = temp2;
-                prev.right = subRoot.right;
+                prev.right = branch;
             }
-            if (prev.left == subRoot) {
-                subRoot.right.left = temp2;
-                prev.left = subRoot.right;
+            else if (prev.left == subRoot) {
+                prev.left = branch;
+            }
+            else if (prev == subRoot) {
+                root = branch;
             }
         }
     }
@@ -185,21 +184,20 @@ class BST {
 
     // rotates the tree such that the subRoot is replaced with it's left child with subRoot becoming the right child of the new subRoot. prev now points to the new subRoot.
     private void rotateRight(Node subRoot, Node prev) {
-        if (subRoot != prev && subRoot != null && prev != null && subRoot.left != null) {
-            Node temp = null;
-            if (subRoot.left.right != null) {
-                temp = subRoot.left.right;
-            }
-            Node temp2 = new Node(subRoot.key);
-            temp2.right = subRoot.right;
-            temp2.left = temp;
+        if (subRoot != null && prev != null && subRoot.left != null && (subRoot == prev || prev.left == subRoot || prev.right == subRoot)) {
+            Node branch = subRoot.left;
+            Node replaceNode = branch.right;
+            subRoot.left = replaceNode;
+            branch.right = subRoot;
+
             if (prev.right == subRoot) {
-                subRoot.left.right = temp2;
-                prev.right = subRoot.left;
+                prev.right = branch;
             }
-            if (prev.left == subRoot) {
-                subRoot.left.right = temp2;
-                prev.left = subRoot.left;
+            else if (prev.left == subRoot) {
+                prev.left = branch;
+            }
+            else if (prev == subRoot) {
+                root = branch;
             }
         }
     }
@@ -237,7 +235,8 @@ class BST {
         System.out.println(test.search(8));
         System.out.println(test.search(1));
         System.out.println(test.toString());
-        test.rotateRight(test.getRoot().left, test.getRoot());
+        //test.rotateLeft(test.getRoot(), test.getRoot());
+        //test.rotateRight(test.getRoot().left, test.getRoot());
         test.rotateLeft(test.getRoot().right.right, test.getRoot().right);
         test.printTree();
 
