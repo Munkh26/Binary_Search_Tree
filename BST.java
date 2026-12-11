@@ -162,21 +162,22 @@ class BST {
 
     // rotates the tree such that the subRoot is replaced with it's right child with subRoot becoming the left child of the new subRoot. prev now points to the new subRoot.
     private void rotateLeft(Node subRoot, Node prev) {
-        if (subRoot != null && subRoot.right != null && (subRoot == prev || prev.left == subRoot || prev.right == subRoot)) {
+        if (subRoot != null && subRoot.right != null && (prev == null || subRoot == prev || prev.left == subRoot || prev.right == subRoot)) {
             Node branch = subRoot.right;
             Node replaceNode = branch.left;
             subRoot.right = replaceNode;
             branch.left = subRoot;
 
-            if (prev != null && prev.right == subRoot) {
-                prev.right = branch;
-            }
-            else if (prev != null && prev.left == subRoot) {
-                prev.left = branch;
-            }
-            else if (prev == subRoot || prev == null) {
+            if (prev == subRoot || prev == null) {
                 root = branch;
             }
+            else if (prev.right == subRoot) {
+                prev.right = branch;
+            }
+            else if (prev.left == subRoot) {
+                prev.left = branch;
+            }
+            
         }
     }
 
@@ -184,20 +185,20 @@ class BST {
 
     // rotates the tree such that the subRoot is replaced with it's left child with subRoot becoming the right child of the new subRoot. prev now points to the new subRoot.
     private void rotateRight(Node subRoot, Node prev) {
-        if (subRoot != null && subRoot.left != null && (subRoot == prev || prev.left == subRoot || prev.right == subRoot)) {
+        if (subRoot != null && subRoot.left != null && (prev == null || subRoot == prev || prev.left == subRoot || prev.right == subRoot)) {
             Node branch = subRoot.left;
             Node replaceNode = branch.right;
             subRoot.left = replaceNode;
             branch.right = subRoot;
 
-            if (prev != null && prev.right == subRoot) {
+            if (prev == null || prev == subRoot) {
+                root = branch;
+            }
+            else if (prev.right == subRoot) {
                 prev.right = branch;
             }
-            else if (prev != null && prev.left == subRoot) {
+            else if (prev.left == subRoot) {
                 prev.left = branch;
-            }
-            else if (prev == null || prev == subRoot) {
-                root = branch;
             }
         }
     }
@@ -214,6 +215,9 @@ class BST {
     // returns the height of the node 
     /*Please note*** We defined height as "the number of vertices below the input node in the longest path to a leaf" which is the more mathematical definition. However for figuring out the balance of our tree it will be a lot easier to define height as "the number of nodes (including the input node) in the longest path from the node to a leaf". I recommend coding this using the latter definition. */
     private int height(Node node){
+        if (node == null) {
+            return 0;
+        }
         int left = 1;
         int right = 1;
         if (node.left != null) {
