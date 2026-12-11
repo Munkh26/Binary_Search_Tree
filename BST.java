@@ -208,11 +208,37 @@ class BST {
     }
 
 
+    // returns the height of the node 
+    /*Please note*** We defined height as "the number of vertices below the input node in the longest path to a leaf" which is the more mathematical definition. However for figuring out the balance of our tree it will be a lot easier to define height as "the number of nodes (including the input node) in the longest path from the node to a leaf". I recommend coding this using the latter definition. */
+    private int height(Node node){
+        int left = 1;
+        int right = 1;
+        if (node.left != null) {
+            left += height(node.left);
+        }
+        if (node.right != null) {
+            right += height(node.right);
+        }
+        if (left >= right) {
+            return left;
+        }
+        else {
+            return right;
+        }
+    }
+
+    //returns the balance at the specified node
+
+    //private int balance(Node node){
+
+    //}
+
 
 
     //Testing the methods
     public static void main(String[] args) {
         BST test = new BST(10);
+
         test.insert(4);
         test.insert(15);
         test.insert(18);
@@ -235,9 +261,11 @@ class BST {
         System.out.println(test.search(8));
         System.out.println(test.search(1));
         System.out.println(test.toString());
-        //test.rotateRight(test.getRoot(), test.getRoot());
+
+        System.out.println(test.height(test.getRoot()));
+        ///test.rotateRight(test.getRoot(), test.getRoot());
         //test.rotateRight(test.getRoot().left, test.getRoot());
-        test.rotateLeft(test.getRoot().right.right, test.getRoot().right);
+        //test.rotateLeft(test.getRoot().right.right, test.getRoot().right);
         test.printTree();
 
 
