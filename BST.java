@@ -272,8 +272,7 @@ class BST {
         System.out.println("0 is found in the tree? " + test.search(0));
         System.out.println("Height of the tree: " + test.height(test.getRoot()));
         test.printTree();
-
-
+        
     }
 
     public boolean isBSTOrNot() {
