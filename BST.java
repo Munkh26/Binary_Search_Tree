@@ -235,10 +235,11 @@ class BST {
     }
 
     //returns the balance at the specified node
-    //private int balance(Node node){
-
-
-    //}
+    // Pre-condition: BST is initialized
+    // Post-condition: Returns the balance at that node
+    private int balance(Node node){
+        return height(node.left) - height(node.right);
+    }
 
 
 
@@ -246,6 +247,7 @@ class BST {
     public static void main(String[] args) {
         BST test = new BST(10);
 
+        // Insert tests
         test.insert(4);
         test.insert(15);
         //test.insert(18);
@@ -265,20 +267,35 @@ class BST {
         //test.insert(21);
         test.insert(1);
 
+        // Remove test cases
         test.remove(12);
         test.remove(8);
         test.remove(2);
         test.remove(4);
         test.remove(10);
         
-        ///test.rotateRight(test.getRoot(), test.getRoot());
+        // Rotate Tests
+        //test.rotateRight(test.getRoot(), test.getRoot());
         //test.rotateRight(test.getRoot().left, test.getRoot());
         //test.rotateLeft(test.getRoot().right.right, test.getRoot().right);
+        
+        // Test case for toString
         System.out.println(test.toString());
+
+        // Test cases for balance
+        System.out.println("Balance at this node is: " + test.balance(test.getRoot().left.right));
+        System.out.println("Balance at this node is: " + test.balance(test.getRoot().left.left));
+        System.out.println("Balance at this node is: " + test.balance(test.getRoot().left));
+
+        // Test case for height
+        System.out.println("Height of the tree: " + test.height(test.getRoot()));
+
+
+        // Test case for search
         System.out.println("8 is found in the tree? " + test.search(8));
         System.out.println("1 is found in the tree? " + test.search(1));
         System.out.println("0 is found in the tree? " + test.search(0));
-        System.out.println("Height of the tree: " + test.height(test.getRoot()));
+        
         test.printTree();
         
     }
