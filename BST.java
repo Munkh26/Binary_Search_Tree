@@ -256,8 +256,6 @@ class BST {
         test.insert(12);
         test.insert(12);
         test.insert(5);
-        test.remove(4);
-        test.remove(14);
         test.insert(14);
         test.insert(8);
         test.insert(9);
@@ -266,6 +264,12 @@ class BST {
         //test.insert(20);
         //test.insert(21);
         test.insert(1);
+
+        test.remove(12);
+        test.remove(8);
+        test.remove(2);
+        test.remove(4);
+        test.remove(10);
         
         ///test.rotateRight(test.getRoot(), test.getRoot());
         //test.rotateRight(test.getRoot().left, test.getRoot());
