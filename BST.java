@@ -22,6 +22,16 @@ class BST {
         root = insertRecur(key, root);
     }
 
+    private void rebalance(Node node, Node prevNode) {
+        if (balance(prevNode) >= 2) {
+            if (balance(node) == 1) {
+                rotateRight(prevNode.left, prevNode);
+            }
+        }
+
+    }
+
+
     //Pre-condition: BST is initialized
     //Post-condition: It adds a integer into the binary tree in order 
     private Node insertRecur(int key, Node node) {
@@ -249,23 +259,23 @@ class BST {
 
         // Insert tests
         test.insert(4);
-        test.insert(15);
+        //test.insert(15);
         //test.insert(18);
         test.insert(2);
         test.insert(3);
-        test.insert(7);
+        //test.insert(7);
         test.insert(14);
         test.insert(12);
         test.insert(12);
         test.insert(5);
         test.insert(14);
         test.insert(8);
-        test.insert(9);
+        //test.insert(9);
         //test.insert(17);
         //test.insert(19);
         //test.insert(20);
         //test.insert(21);
-        test.insert(1);
+        //test.insert(1);
 
         // Remove test cases
         test.remove(12);
@@ -283,9 +293,9 @@ class BST {
         System.out.println(test.toString());
 
         // Test cases for balance
-        System.out.println("Balance at this node is: " + test.balance(test.getRoot().left.right));
-        System.out.println("Balance at this node is: " + test.balance(test.getRoot().left.left));
-        System.out.println("Balance at this node is: " + test.balance(test.getRoot().left));
+        //System.out.println("Balance at this node is: " + test.balance(test.getRoot().left.right));
+        //System.out.println("Balance at this node is: " + test.balance(test.getRoot().left.left));
+        System.out.println("Balance at this node is: " + test.balance(test.getRoot()));
 
         // Test case for height
         System.out.println("Height of the tree: " + test.height(test.getRoot()));
