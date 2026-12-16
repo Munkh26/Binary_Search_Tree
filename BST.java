@@ -20,15 +20,20 @@ class BST {
     //Post-condition: It adds a integer into the binary tree in order 
     public void insert(int key) {
         root = insertRecur(key, root);
+        root = rebalance(root);
     }
 
-    private void rebalance(Node node, Node prevNode) {
-        if (balance(prevNode) >= 2) {
-            if (balance(node) == 1) {
-                rotateRight(prevNode.left, prevNode);
-            }
+    private Node rebalance(Node node) {
+        if (node == null) {
+            return null;
         }
 
+        if (balance(node) >= 2 && balance(node.right) == 1) {
+            
+        }
+
+
+        return node;
     }
 
 
