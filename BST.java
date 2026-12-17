@@ -20,20 +20,17 @@ class BST {
     //Post-condition: It adds a integer into the binary tree in order 
     public void insert(int key) {
         root = insertRecur(key, root);
-        root = rebalance(root);
+        rebalance(root);
     }
 
-    private Node rebalance(Node node) {
-        if (node == null) {
-            return null;
+    private void rebalance(Node node) {
+        if (node != null && balance(node) != 0) {
+            if (balance(node) >= 2) {
+                if (node.left != null  && balance(node.left) == 1) {
+                    rotateRight(node, null);
+                }
+            }
         }
-
-        if (balance(node) >= 2 && balance(node.right) == 1) {
-            
-        }
-
-
-        return node;
     }
 
 
@@ -267,20 +264,19 @@ class BST {
         //test.insert(15);
         //test.insert(18);
         test.insert(2);
+        test.insert(5);
         test.insert(3);
         //test.insert(7);
-        test.insert(14);
-        test.insert(12);
-        test.insert(12);
-        test.insert(5);
-        test.insert(14);
+        //test.insert(14);
+        //test.insert(12);
+      
         test.insert(8);
         //test.insert(9);
         //test.insert(17);
         //test.insert(19);
         //test.insert(20);
         //test.insert(21);
-        //test.insert(1);
+        test.insert(1);
 
         // Remove test cases
         test.remove(12);
@@ -290,7 +286,7 @@ class BST {
         test.remove(10);
         
         // Rotate Tests
-        //test.rotateRight(test.getRoot(), test.getRoot());
+        //test.rotateLeft(test.getRoot(), null);
         //test.rotateRight(test.getRoot().left, test.getRoot());
         //test.rotateLeft(test.getRoot().right.right, test.getRoot().right);
         
@@ -301,6 +297,7 @@ class BST {
         //System.out.println("Balance at this node is: " + test.balance(test.getRoot().left.right));
         //System.out.println("Balance at this node is: " + test.balance(test.getRoot().left.left));
         System.out.println("Balance at this node is: " + test.balance(test.getRoot()));
+        System.out.println("Balance at this node is: " + test.balance(test.getRoot().left));
 
         // Test case for height
         System.out.println("Height of the tree: " + test.height(test.getRoot()));
