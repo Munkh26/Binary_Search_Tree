@@ -19,40 +19,26 @@ class BST {
     //Pre-condition: BST is initialized
     //Post-condition: It adds a integer into the binary tree in order 
     public void insert(int key) {
-        root = insertRecur(key, root);
+        root = insertRecur(key, root, null);
     }
 
-    private Node rebalance(Node node) {
-        if (balance(node) >= 2) {
-            if (balance(node.left) == 1) {
-                rotateRight(node.left, node);
-            }
-        }
-        if (balance(node) <= -2) {
-            if (balance(node.right) == -1) {
-                rotateLeft(node.right, node);
-            }
-        }
-
-        return node;
-    }
 
 
     //Pre-condition: BST is initialized
     //Post-condition: It adds a integer into the binary tree in order 
-    private Node insertRecur(int key, Node node) {
+    private Node insertRecur(int key, Node node, Node prev) {
         if (node == null) {
             return new Node(key);
         }
 
         if (key < node.key) {
-            node.left = insertRecur(key, node.left);
+            node.left = insertRecur(key, node.left, node);
         }
 
         if (key > node.key) {
-            node.right = insertRecur(key, node.right);  
+            node.right = insertRecur(key, node.right, node);  
         } 
-
+        
         return rebalance(node);
 
     }
@@ -224,6 +210,29 @@ class BST {
         return root;
     }
 
+    private Node rebalance(Node node) {
+        if (balance(node) == 0) {
+            return node;
+        }
+        else if (balance(node) >= 2) {
+            if (balance(node.left) == 1) {
+                System.out.println("It runs");
+                Node re = node.left;
+                rotateRight(node, null);
+                return re;
+            }
+            
+        }
+        else if (balance(node) <= -2) {
+            if (balance(node.right) == -1) {
+                Node re = node.right;
+                rotateLeft(node, node);
+                return re;
+            }
+        }
+        return node;
+
+    }
 
 
     //Pre-condition: BST is initialized
@@ -268,14 +277,16 @@ class BST {
         //test.insert(15);
         //test.insert(18);
         test.insert(2);
-        test.insert(5);
-        test.insert(3);
+        //test.insert(5);
+        //test.insert(6);
+        //test.insert(3);
+        //test.insert(1);
         //test.insert(7);
         //test.insert(14);
         //test.insert(12);
       
-        test.insert(8);
-        test.insert(9);
+        //test.insert(8);
+        //test.insert(9);
         //test.insert(17);
         //test.insert(19);
         //test.insert(20);
@@ -283,11 +294,11 @@ class BST {
         //test.insert(1);
 
         // Remove test cases
-        test.remove(12);
-        test.remove(8);
-        test.remove(2);
-        test.remove(4);
-        test.remove(10);
+        //test.remove(12);
+        //test.remove(8);
+        //test.remove(2);
+        //test.remove(4);
+        //test.remove(10);
         
         // Rotate Tests
         //test.rotateRight(test.getRoot(), null);
@@ -304,13 +315,13 @@ class BST {
         //System.out.println("Balance at this node is: " + test.balance(test.getRoot().left));
 
         // Test case for height
-        System.out.println("Height of the tree: " + test.height(test.getRoot()));
+        //System.out.println("Height of the tree: " + test.height(test.getRoot()));
 
 
         // Test case for search
-        System.out.println("8 is found in the tree? " + test.search(8));
-        System.out.println("1 is found in the tree? " + test.search(1));
-        System.out.println("0 is found in the tree? " + test.search(0));
+        //System.out.println("8 is found in the tree? " + test.search(8));
+        //System.out.println("1 is found in the tree? " + test.search(1));
+        //System.out.println("0 is found in the tree? " + test.search(0));
         
         test.printTree();
         
