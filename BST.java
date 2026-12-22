@@ -312,7 +312,18 @@ class BST {
         test.remove(22);
         test.remove(1);
         test.remove(2);
+
+        // Insert test again
+        test.insert(13);
+        test.insert(14);
+        test.insert(5);
+        test.insert(7);
         
+        // Remove test again
+        test.remove(5);
+        test.remove(7);
+        test.remove(3);
+
         // Rotate Tests
         //test.rotateRight(test.getRoot(), null);
         //test.rotateRight(test.getRoot().left, test.getRoot());
