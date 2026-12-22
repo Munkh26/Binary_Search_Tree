@@ -39,7 +39,7 @@ class BST {
             node.right = insertRecur(key, node.right, node);  
         } 
         
-        return rebalance(node);
+        return rebalance(node, null);
 
     }
 
@@ -75,38 +75,38 @@ class BST {
     //Pre-condition: BST is initialized
     //Post-condition: It removes the key value from the tree. The tree is still kept in order
     public void remove(int key) {
-        root = removeHelper(key, root);
+        root = removeHelper(key, root, root);
     }
 
     //Pre-condition: BST is initialized
     //Post-condition: It removes the key value from the tree. The tree is still kept in order
-    private Node removeHelper(int key, Node node) {
+    private Node removeHelper(int key, Node node, Node prev) {
         if (node == null) {
-            return null;
+            return rebalance(null, prev);
         }
         if (key < node.key && node.left != null) {
-            node.left = removeHelper(key, node.left);
+            node.left = removeHelper(key, node.left, node);
         }
         else if (key > node.key && node.right != null) {
-            node.right = removeHelper(key, node.right);
+            node.right = removeHelper(key, node.right, node);
         }
         else if (key == node.key){
             if (node.left == null && node.right == null) {
-                return null;
+                return rebalance(null, prev);
             }
             else if (node.right == null) {
-                return node.left;
+                return rebalance(node.left, prev);
             }
             else if (node.left == null) {
-                return node.right;
+                return rebalance(node.right, prev);
             }
             else {
                 Node successor = rightSmallest(node.right);
                 node.key = successor.key;
-                node.right = removeHelper(successor.key, node.right);
+                node.right = removeHelper(successor.key, node.right, node);
             }
         }
-        return node;
+        return rebalance(node, prev);
     }
 
     //Pre-condition: The node in the parameter needs to be the valid.
@@ -210,11 +210,11 @@ class BST {
         return root;
     }
 
-    private Node rebalance(Node node) {
-        if (balance(node) == 0) {
+    private Node rebalance(Node node, Node prev) {
+        if (node != null && balance(node) == 0) {
             return node;
         }
-        else if (balance(node) >= 2) {
+        else if (node != null && balance(node) >= 2) {
             if (balance(node.left) == 1) {
                 System.out.println("It runs");
                 Node re = node.left;
@@ -227,9 +227,14 @@ class BST {
                 rotateRight(node, node);
                 return re;
             }
+            if (balance(node.left) == 0 && prev != null) {
+                Node re = node.left; 
+                rotateRight(node, null);
+                return re;
+            }
         }
 
-        else if (balance(node) <= -2) {
+        else if (node != null && balance(node) <= -2) {
             if (balance(node.right) == -1) {
                 Node re = node.right;
                 rotateLeft(node, node);
@@ -241,6 +246,11 @@ class BST {
                 rotateLeft(node, node);
                 return re;
             } 
+            if (balance(node.right) == 0 && prev != null) {
+                Node re = node.right; 
+                rotateLeft(node, null);
+                return re;
+            }
         }
         return node;
 
@@ -285,7 +295,7 @@ class BST {
         BST test = new BST(10);
 
         // Insert tests
-        test.insert(4);
+        //test.insert(4);
         test.insert(15);
         test.insert(18);
         test.insert(2);
@@ -307,7 +317,9 @@ class BST {
 
         // Remove test cases
         //test.remove(15);
-        //test.remove(18);
+        test.remove(19);
+        test.remove(18);
+        test.remove(1);
         //test.remove(12);
         //test.remove(8);
         //test.remove(2);
