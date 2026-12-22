@@ -221,14 +221,26 @@ class BST {
                 rotateRight(node, null);
                 return re;
             }
-            
+            if (balance(node.left) == -1) {
+                rotateLeft(node.left, node);
+                Node re = node.left;
+                rotateRight(node, node);
+                return re;
+            }
         }
+
         else if (balance(node) <= -2) {
             if (balance(node.right) == -1) {
                 Node re = node.right;
                 rotateLeft(node, node);
                 return re;
             }
+            if (balance(node.right) == 1) {
+                rotateRight(node.right, node);
+                Node re = node.right;
+                rotateLeft(node, node);
+                return re;
+            } 
         }
         return node;
 
@@ -274,13 +286,13 @@ class BST {
 
         // Insert tests
         test.insert(4);
-        //test.insert(15);
-        //test.insert(18);
+        test.insert(15);
+        test.insert(18);
         test.insert(2);
         //test.insert(5);
         //test.insert(6);
         //test.insert(3);
-        //test.insert(1);
+        test.insert(1);
         //test.insert(7);
         //test.insert(14);
         //test.insert(12);
@@ -288,12 +300,14 @@ class BST {
         //test.insert(8);
         //test.insert(9);
         //test.insert(17);
-        //test.insert(19);
+        test.insert(19);
         //test.insert(20);
         //test.insert(21);
         //test.insert(1);
 
         // Remove test cases
+        //test.remove(15);
+        //test.remove(18);
         //test.remove(12);
         //test.remove(8);
         //test.remove(2);
@@ -306,7 +320,7 @@ class BST {
         //test.rotateLeft(test.getRoot().right.right, test.getRoot().right);
         
         // Test case for toString
-        System.out.println(test.toString());
+        //System.out.println(test.toString());
 
         // Test cases for balance
         //System.out.println("Balance at this node is: " + test.balance(test.getRoot().left.right));
