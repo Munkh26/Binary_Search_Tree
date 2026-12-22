@@ -218,39 +218,39 @@ class BST {
         }
         else if (node != null && balance(node) >= 2) {
             if (balance(node.left) == 1) {
-                Node re = node.left;
+                Node temp = node.left;
                 rotateRight(node, null);
-                return re;
+                return temp;
             }
             if (balance(node.left) == -1) {
                 rotateLeft(node.left, node);
-                Node re = node.left;
+                Node temp = node.left;
                 rotateRight(node, node);
-                return re;
+                return temp;
             }
             if (balance(node.left) == 0 && prev != null) {
-                Node re = node.left; 
+                Node temp = node.left; 
                 rotateRight(node, null);
-                return re;
+                return temp;
             }
         }
 
         else if (node != null && balance(node) <= -2) {
             if (balance(node.right) == -1) {
-                Node re = node.right;
+                Node temp = node.right;
                 rotateLeft(node, node);
-                return re;
+                return temp;
             }
             if (balance(node.right) == 1) {
                 rotateRight(node.right, node);
-                Node re = node.right;
+                Node temp = node.right;
                 rotateLeft(node, node);
-                return re;
+                return temp;
             } 
             if (balance(node.right) == 0 && prev != null) {
-                Node re = node.right; 
+                Node temp = node.right; 
                 rotateLeft(node, null);
-                return re;
+                return temp;
             }
         }
         return node;
