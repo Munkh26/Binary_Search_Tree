@@ -210,13 +210,14 @@ class BST {
         return root;
     }
 
+    // Pre-condition: BST is initialized
+    // Post-condition: It returns a node that is balanced
     private Node rebalance(Node node, Node prev) {
         if (node != null && balance(node) == 0) {
             return node;
         }
         else if (node != null && balance(node) >= 2) {
             if (balance(node.left) == 1) {
-                System.out.println("It runs");
                 Node re = node.left;
                 rotateRight(node, null);
                 return re;
@@ -295,36 +296,22 @@ class BST {
         BST test = new BST(10);
 
         // Insert tests
-        //test.insert(4);
         test.insert(15);
         test.insert(18);
         test.insert(2);
-        //test.insert(5);
-        //test.insert(6);
-        //test.insert(3);
         test.insert(1);
-        //test.insert(7);
-        //test.insert(14);
-        //test.insert(12);
-      
-        //test.insert(8);
-        //test.insert(9);
-        //test.insert(17);
+        test.insert(3);
         test.insert(19);
-        //test.insert(20);
-        //test.insert(21);
-        //test.insert(1);
+        test.insert(21);
+        test.insert(22);
 
         // Remove test cases
-        //test.remove(15);
+        test.remove(10);
         test.remove(19);
-        test.remove(18);
+        test.remove(21);
+        test.remove(22);
         test.remove(1);
-        //test.remove(12);
-        //test.remove(8);
-        //test.remove(2);
-        //test.remove(4);
-        //test.remove(10);
+        test.remove(2);
         
         // Rotate Tests
         //test.rotateRight(test.getRoot(), null);
