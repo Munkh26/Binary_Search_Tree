@@ -1,8 +1,9 @@
 //Name: Munkhsoyombo Munkhbat
 //Date: 12/08/2026
-//Descrpition: Binary Search Tree with methods that insert, remove, and search nodes. Also has toString.
+//Description: Binary Search Tree with methods that insert, remove, and search nodes. Also has toString.
 
 import java.util.ArrayList;
+import javax.print.event.PrintEvent;
 
 class BST {
 
@@ -39,7 +40,7 @@ class BST {
             node.right = insertRecur(key, node.right, node);  
         } 
         
-        return rebalance(node, null);
+        return rebalance(node, prev);
 
     }
 
@@ -213,48 +214,47 @@ class BST {
     // Pre-condition: BST is initialized
     // Post-condition: It returns a node that is balanced
     private Node rebalance(Node node, Node prev) {
-        if (node != null && balance(node) == 0) {
-            return node;
+        if (node == null) {
+            return null;
         }
-        else if (node != null && balance(node) >= 2) {
+        if (balance(node) >= 2 && node.left != null) {
             if (balance(node.left) == 1) {
                 Node temp = node.left;
-                rotateRight(node, null);
+                rotateRight(node, prev);
                 return temp;
             }
             if (balance(node.left) == -1) {
                 rotateLeft(node.left, node);
                 Node temp = node.left;
-                rotateRight(node, node);
+                rotateRight(node, prev);
                 return temp;
             }
             if (balance(node.left) == 0 && prev != null) {
                 Node temp = node.left; 
-                rotateRight(node, null);
+                rotateRight(node, prev);
                 return temp;
             }
         }
 
-        else if (node != null && balance(node) <= -2) {
+        if (balance(node) <= -2 && node.right != null) {
             if (balance(node.right) == -1) {
                 Node temp = node.right;
-                rotateLeft(node, node);
+                rotateLeft(node, prev);
                 return temp;
             }
             if (balance(node.right) == 1) {
                 rotateRight(node.right, node);
                 Node temp = node.right;
-                rotateLeft(node, node);
+                rotateLeft(node, prev);
                 return temp;
             } 
             if (balance(node.right) == 0 && prev != null) {
                 Node temp = node.right; 
-                rotateLeft(node, null);
+                rotateLeft(node, prev);
                 return temp;
             }
         }
         return node;
-
     }
 
 
@@ -310,6 +310,7 @@ class BST {
         test.remove(19);
         test.remove(21);
         test.remove(22);
+        test.remove(18);
         test.remove(1);
         test.remove(2);
 
@@ -335,8 +336,16 @@ class BST {
         // Test cases for balance
         //System.out.println("Balance at this node is: " + test.balance(test.getRoot().left.right));
         //System.out.println("Balance at this node is: " + test.balance(test.getRoot().left.left));
-        //System.out.println("Balance at this node is: " + test.balance(test.getRoot()));
-        //System.out.println("Balance at this node is: " + test.balance(test.getRoot().left));
+        Node testR = test.getRoot();
+        System.out.println("Balance at root " + test.balance(testR));
+        if (testR.left != null) {
+            System.out.println("Balance at root's left is: " + test.balance(testR.left));
+        }
+
+        if (testR.right != null) {
+            System.out.println("Balance at root's right is: " + test.balance(test.getRoot().right));
+        }
+        
 
         // Test case for height
         //System.out.println("Height of the tree: " + test.height(test.getRoot()));
@@ -346,9 +355,8 @@ class BST {
         //System.out.println("8 is found in the tree? " + test.search(8));
         //System.out.println("1 is found in the tree? " + test.search(1));
         //System.out.println("0 is found in the tree? " + test.search(0));
-        
+
         test.printTree();
-        
     }
 
     public boolean isBSTOrNot() {

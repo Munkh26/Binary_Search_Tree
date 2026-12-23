@@ -1,6 +1,5 @@
 
 class Trunk {
-
     Trunk prev;
     String str;
 
